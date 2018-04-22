@@ -59,12 +59,10 @@ or may contain:
        Text of the error.   
        Generally, this text includes a reference of the error in the
        ABC source format:   
-```
-         file_name ":" line_number ":" column_number " " error_message
-```
+       ```file_name ":" line_number ":" column_number " " error_message```
     - *line\_number* and *column\_number*   
        Position of the error in the ABC source, same as the
-        corresponding argument in `errbld()`.
+       corresponding argument in `errbld()`.
 
 - **read\_file** (mandatory)   
     Callback function which is called to read a file.
