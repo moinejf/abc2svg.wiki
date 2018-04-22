@@ -1,1 +1,1 @@
-[Programming interface|interface-1]
+[[Programming interface|interface-1]]
