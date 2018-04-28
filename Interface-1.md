@@ -3,16 +3,25 @@
 This document describes the interface of the abc2svg core version `1`
 (abc2svg-1.js).
 
+### Changes in the version 1.17.0
+
+- class `Abc` in the global variable `abc2svg`
+
+- addition of the modules
+
 ## Initialization
 
 The abc2svg core may be included in html/xhtml documents by:
 
     <script src="http://moinejf.free.fr/js/abc2svg-1.js" type="text/javascript"></script>
 
+This script defines a global variable, `abc2svg`, which contains the global
+variables and functions of the core.
+
 Before any first or new ABC to SVG translation, an instance of the class
 `Abc` must be created:
 
-    var abc = new Abc(user)
+    var abc = new abc2svg.Abc(user)
 
 The `user` argument of this function is a javascript Object which must
 or may contain:
@@ -60,6 +69,7 @@ or may contain:
        Generally, this text includes a reference of the error in the
        ABC source format:   
        ```file_name ":" line_number ":" column_number " " error_message```
+
     - *line\_number* and *column\_number*   
        Position of the error in the ABC source, same as the
        corresponding argument in `errbld()`.
@@ -69,7 +79,7 @@ or may contain:
 
     This function receives one argument, the *name* of the file as a
     string.   
-    It must return the file content as a string.   
+    It must return the file content as a string or `null`.   
     It is called when a `%%abc-include` command has been found in the
     ABC source.
 
@@ -152,7 +162,7 @@ or may contain:
 ABC to SVG translation is done calling the Abc method `tosvg`:
 
 ```
-               abc.tosvg(file_name, ABC_source, start_offset, end_offset)
+        abc.tosvg(file_name, ABC_source, start_offset, end_offset)
 ```
 
 - *file\_name*   
@@ -245,12 +255,56 @@ continued by a second call to `tosvg`.
     When this is not the case, a global &lt;g&gt; container is added, with
     the class "g".
 
-## Global variables
+## Global variable
 
-The global variable `abc2svg` is an object which contains:
+The global variable `abc2svg` contains the global variables and functions
+of the abc2svg core.
 
-- **version**   
-    current version of abc2svg
+- **version** and **vdate**   
+    are the current version and distribution date of the abc2svg package.
 
-- **vdate**   
-    date of the distribution of current version
+- **loadjs**   
+    is the function used by the module subsystem to inject dynamically
+    javascript code inside the core.
+    It is also used to load the soundfounds when playing is done by the
+    HTML5 audio subsystem.   
+    This function must be defined in the script using the abc2svg core.
+    If it is not defined, nor the dynamic modules nor the soundfonts
+    will be loaded.
+
+    This function expects three arguments:
+    - *script\_name* (string)   
+       URL of the script.   
+
+    - *onload* (function)   
+      Callback function which is called when the script has been sucessfully
+      loaded.   
+      This function has no argument.
+
+    - *onerror* (function)   
+      Callback function which is called when the script cannot be loaded.   
+      This function has no argument.
+
+## Modules
+
+Some abc2svg specific features are not directly included in the core.
+They are handled in separate modules.
+
+These modules may be concatenated with the core or may stay on the Web server.
+
+When the modules stay on the server, each ABC source must be scanned to find
+if it uses some specific features.   
+This is done calling the function `abc2svg.modules.load()`.
+This function expects one or two arguments:
+
+- *ABC\_source* (source)
+
+- *ondone* (function)   
+  This optional callback function is called when all needed modules have been
+  loaded (by `abc2svg.loadjs()`).   
+  It has no argument.
+
+It returns `true` when all the needed modules are loaded (no new feature).
+	In this case, the function `ondone()` is not called.   
+When `false` is returned, the caller is alerted via the callback function
+`ondone()`.
