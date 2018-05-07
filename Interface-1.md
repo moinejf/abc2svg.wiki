@@ -304,6 +304,11 @@ This function expects one or two arguments:
   loaded (by `abc2svg.loadjs()`).   
   It has no argument.
 
+- *errmsg* (function)   
+  This optional function is called in case of error.   
+  When undefined, a context dependant function is used.   
+  It gets one argument: the error message.
+
 It returns `true` when all the needed modules are loaded (no new feature).
 	In this case, the function `ondone()` is not called.   
 When `false` is returned, the caller is alerted via the callback function
